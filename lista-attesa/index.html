@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista d'attesa - Hotel Touring Livigno</title>
+<style>
+  :root { --brown:#5a4334; --sand:#f3eee8; --ink:#2b2f33; --muted:#7a6455; --line:#d9d1c8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--sand); color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+  .hero { height:300px; background:url('https://www.touringlivigno.com/assets/img/slider_hotel-1-1920.jpg') center/cover; position:relative; }
+  .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.55)); }
+  .hero div { position:absolute; inset:auto 0 28px 0; text-align:center; color:#fff; z-index:1; }
+  .hero h1 { font-family:Georgia,serif; font-size:36px; margin:0; letter-spacing:1px; }
+  .hero p { margin:6px 0 0; letter-spacing:4px; font-size:12px; }
+  .card { max-width:680px; margin:-40px auto 40px; background:#fff; padding:36px 40px; position:relative; z-index:2; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+  h2 { font-family:Georgia,serif; color:var(--brown); font-size:26px; margin:0 0 8px; text-align:center; }
+  .intro { text-align:center; line-height:1.6; font-size:15px; margin:0 0 28px; }
+  fieldset { border:0; padding:0; margin:0 0 22px; }
+  legend { font-family:Georgia,serif; font-size:17px; font-weight:bold; color:var(--brown); padding:0 0 10px; border-bottom:1px solid var(--line); width:100%; margin-bottom:14px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label { display:block; font-size:13px; font-weight:bold; margin-bottom:5px; }
+  label span { color:#b0412e; }
+  input, select, textarea { width:100%; padding:11px 12px; font:inherit; font-size:15px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--brown); border-color:var(--brown); }
+  .field { margin-bottom:14px; }
+  textarea { min-height:90px; resize:vertical; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.5; font-weight:normal; }
+  .check input { width:auto; margin-top:3px; }
+  button { display:block; width:100%; padding:16px; background:var(--brown); color:#fff; border:0; border-radius:4px; font-size:15px; font-weight:bold; letter-spacing:1px; cursor:pointer; margin-top:10px; }
+  button:hover { background:#46342a; }
+  .note { font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.5; }
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:30px; }
+  .gallery img { width:100%; height:120px; object-fit:cover; display:block; }
+  .thanks { display:none; text-align:center; padding:20px 0; }
+  .thanks .icon { font-size:46px; color:var(--brown); }
+  footer { text-align:center; font-size:13px; line-height:1.7; color:#4a4a4a; padding:0 16px 40px; }
+  footer a { color:#4a4a4a; }
+  @media (max-width:600px) {
+    .card { padding:26px 18px; margin:-30px 12px 30px; }
+    .row { grid-template-columns:1fr; gap:0; }
+    .hero { height:220px; } .hero h1 { font-size:28px; }
+    .gallery img { height:80px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <h1>HOTEL TOURING</h1>
+    <p>&#9733;&#9733;&#9733;&#9733; &nbsp; LIVIGNO &middot; ITALY</p>
+  </div>
+</header>
+
+<main class="card">
+  <form id="waitlist" novalidate>
+    <h2>Iscrizione alla lista d'attesa</h2>
+    <p class="intro">Compili il modulo con i Suoi dati e le date desiderate.<br>
+      Se si libera una camera La contatteremo subito via email. Nessun impegno e nessun costo.</p>
+
+    <fieldset>
+      <legend>I Suoi dati</legend>
+      <div class="row">
+        <div class="field"><label for="nome">Nome <span>*</span></label><input id="nome" name="Nome" required autocomplete="given-name"></div>
+        <div class="field"><label for="cognome">Cognome <span>*</span></label><input id="cognome" name="Cognome" required autocomplete="family-name"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">Email <span>*</span></label><input id="email" name="Email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="tel">Telefono</label><input id="tel" name="Telefono" type="tel" autocomplete="tel"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Il soggiorno desiderato</legend>
+      <div class="row">
+        <div class="field"><label for="arrivo">Data di arrivo <span>*</span></label><input id="arrivo" name="Arrivo" type="date" required></div>
+        <div class="field"><label for="partenza">Data di partenza <span>*</span></label><input id="partenza" name="Partenza" type="date" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="adulti">Adulti <span>*</span></label>
+          <select id="adulti" name="Adulti" required><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field"><label for="bambini">Bambini</label>
+          <select id="bambini" name="Bambini"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="field"><label for="eta">Età dei bambini</label><input id="eta" name="Età bambini" placeholder="Es. 4 e 9 anni"></div>
+      <div class="row">
+        <div class="field"><label for="camera">Tipologia di camera</label>
+          <select id="camera" name="Camera">
+            <option>Indifferente</option><option>Camera doppia</option><option>Camera family</option>
+            <option>Camere comunicanti</option><option>Junior Suite</option><option>Suite Alpina</option><option>Appartamento</option>
+          </select></div>
+        <div class="field"><label for="flex">Date flessibili?</label>
+          <select id="flex" name="Date flessibili">
+            <option>No, solo queste date</option><option>Sì, +/- 1-2 giorni</option><option>Sì, anche altre settimane</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="note">Note o richieste particolari</label><textarea id="note" name="Note" placeholder="Es. culla, intolleranze alimentari, garage..."></textarea></div>
+    </fieldset>
+
+    <label class="check"><input type="checkbox" id="privacy" required>
+      Acconsento al trattamento dei miei dati personali da parte di Hotel Touring al solo scopo di gestire la lista d'attesa. <span>*</span></label>
+
+    <button type="submit">ISCRIVITI ALLA LISTA D'ATTESA</button>
+    <p class="note">Al clic si aprirà un'email già compilata verso info@touringlivigno.com: basterà premere "Invia".</p>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="icon">&#10003;</div>
+    <h2>Grazie!</h2>
+    <p class="intro">Se l'email non è partita in automatico, ci scriva a
+      <a href="mailto:info@touringlivigno.com">info@touringlivigno.com</a> o ci chiami al +39 0342 996131.<br>
+      La contatteremo appena si libera una camera per le Sue date.</p>
+  </div>
+
+  <div class="gallery">
+    <img src="https://www.touringlivigno.com/assets/img/Rooms/room-junior.jpg" alt="Junior Suite">
+    <img src="https://www.touringlivigno.com/assets/img/Pool%20%26%20SPA/pic.jpeg" alt="Piscina coperta">
+    <img src="https://www.touringlivigno.com/assets/img/livigno-2.jpg" alt="Montagne di Livigno">
+  </div>
+</main>
+
+<footer>
+  <strong>Hotel Touring &#9733;&#9733;&#9733;&#9733;</strong><br>
+  Via Plan 117 &middot; 23041 Livigno (SO) &middot; Italia &middot; Tel. +39 0342 996131<br>
+  <a href="https://www.touringlivigno.com">www.touringlivigno.com</a> &middot; <a href="mailto:info@touringlivigno.com">info@touringlivigno.com</a>
+</footer>
+
+<script>
+  const form = document.getElementById('waitlist');
+  const fmt = d => d ? d.split('-').reverse().join('/') : '';
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const a = form.arrivo.value, p = form.partenza.value;
+    if (a && p && p <= a) { form.partenza.setCustomValidity('La partenza deve essere dopo l\'arrivo'); }
+    else { form.partenza.setCustomValidity(''); }
+    if (!form.reportValidity()) return;
+    const v = id => document.getElementById(id).value.trim();
+    const righe = [
+      'Gentile Hotel Touring,', 'desidero iscrivermi alla lista d\'attesa. Ecco i miei dati:', '',
+      'Nome e cognome: ' + v('nome') + ' ' + v('cognome'),
+      'Email: ' + v('email'),
+      'Telefono: ' + (v('tel') || '-'),
+      'Arrivo: ' + fmt(a), 'Partenza: ' + fmt(p),
+      'Adulti: ' + v('adulti'), 'Bambini: ' + v('bambini') + (v('eta') ? ' (età: ' + v('eta') + ')' : ''),
+      'Tipologia di camera: ' + v('camera'), 'Date flessibili: ' + v('flex'),
+      'Note: ' + (v('note') || '-'), '', 'Consenso privacy: sì', '', 'Grazie, cordiali saluti.'
+    ];
+    const subject = 'Lista d\'attesa - ' + v('nome') + ' ' + v('cognome') + ' - ' + fmt(a) + '/' + fmt(p);
+    window.location.href = 'mailto:info@touringlivigno.com?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(righe.join('\r\n'));
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  });
+</script>
+</body>
+</html>
